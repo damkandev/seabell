@@ -184,6 +184,8 @@ export function PdfViewer({ importedPdf, name, initialState, onStateChange, high
         disableStream: true,
         rangeChunkSize: RANGE_CHUNK_SIZE,
         useWorkerFetch: false,
+        // Decodificadores de imágenes escaneadas (JBIG2/JPX); sin ellos la página sale en blanco.
+        wasmUrl: new URL("/pdfjs/", location.href).href,
       });
       const pdfDocument = await loadingTask.promise;
       if (!active) {
